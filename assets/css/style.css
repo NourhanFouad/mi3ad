@@ -188,3 +188,8 @@ header.site.stuck .nav{padding-block:9px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.fcard,.btn,.tier{transition:none!important}}
 @media (min-width:1000px){.nav-links{display:flex}.burger{display:none}}
+@media (max-width:719px){
+  .nav-cta .btn-ghost{display:none}
+  .nav-cta .btn-sm{padding:8px 12px;font-size:.8rem}
+  .brand small{display:none}
+}
