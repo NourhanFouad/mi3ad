@@ -36,7 +36,7 @@ def head(title, desc, path, d, lang="ar"):
 """
 
 def topbar(path, d):
-    return f"""<div class="topbar"><div class="wrap"><span>عرض تصميم SaaS · مفيش حسابات أو رسائل حقيقية</span><a href="{rel(path,d)}trial/">شوف نموذج التسجيل ←</a></div></div>"""
+    return f"""<div class="topbar"><div class="wrap"><span>تصميم نظام مواعيد للعيادات والصالونات</span><a href="{rel(path,d)}trial/">شوف نموذج التسجيل ←</a></div></div>"""
 
 def header(path, d):
     r = rel(path, d); items = []

@@ -117,7 +117,7 @@ header.site.stuck .nav{padding-block:9px}
 .tiers{display:grid;gap:14px;align-items:start}
 .tier{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px;display:flex;flex-direction:column}
 .tier.hot{border-color:var(--accent);box-shadow:0 30px 60px -46px #3b5bff66;position:relative}
-.tier.hot::after{content:"الأكثر اختيارًا";position:absolute;top:-12px;inset-inline-start:22px;background:var(--accent);color:#fff;font-size:.68rem;padding:4px 10px;border-radius:999px}
+.tier.hot::after{content:"لفريق صغير";position:absolute;top:-12px;inset-inline-start:22px;background:var(--accent);color:#fff;font-size:.68rem;padding:4px 10px;border-radius:999px}
 .tier h3{font-size:1.15rem}
 .tier .amount{font-family:var(--f-disp);font-size:2rem;margin-top:10px;color:var(--ink)}
 .tier .amount small{font-family:var(--f-body);font-size:.74rem;color:var(--muted);display:block;letter-spacing:0}
