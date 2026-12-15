@@ -193,3 +193,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .nav-cta .btn-sm{padding:8px 12px;font-size:.8rem}
   .brand small{display:none}
 }
+
+.demo-note{background:#fff0c6;color:#473112;text-align:center;padding:6px 16px;font:600 .83rem/1.5 system-ui,sans-serif}.demo-preview{background:#f3efe5;color:#231c15;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}

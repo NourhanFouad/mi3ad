@@ -36,16 +36,17 @@
     Array.prototype.forEach.call(nums, function (el) { io2.observe(el); });
   } else { Array.prototype.forEach.call(nums, function (el) { runCounter(el); }); }
   var f = document.getElementById('trialform');
+  if (f) { var submit = f.querySelector("[data-preview-submit]"); if (submit) submit.disabled = false; }
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = f.name.value.trim(), phone = f.phone.value.trim(), clinic = f.clinic.value.trim();
-    if (name.length < 2 || phone.replace(/\D/g, '').length < 10 || !clinic) {
-      (name.length < 2 ? f.name : (!clinic ? f.clinic : f.phone)).focus(); return;
+    var name = f.elements.namedItem("name").value.trim(), phone = f.phone.value.trim(), clinic = f.clinic.value.trim();
+    if (name.length < 2 || !clinic) {
+      (name.length < 2 ? f.elements.namedItem("name") : (!clinic ? f.clinic : f.phone)).focus(); return;
     }
     var lines = ['طلب تجربة ميعاد', 'الاسم: ' + name, 'الموبايل: ' + phone, 'العيادة: ' + clinic,
                  'العدد: ' + f.size.value, 'النشاط: ' + f.kind.value];
     if (f.notes.value.trim()) lines.push('ملاحظات: ' + f.notes.value.trim());
-    window.open('https://wa.me/201000000000?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    f.querySelector('button[type=submit]').textContent = 'تم — كمّل الإرسال في واتساب';
+      var view = f.querySelector(".demo-preview");
+      if (view) { view.textContent = lines.filter(function(line) { return !line.includes("رقم غير حقيقي"); }).join("\n"); view.hidden = false; view.focus(); }
   });
 })();
