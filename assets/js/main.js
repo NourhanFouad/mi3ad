@@ -43,7 +43,7 @@
     if (name.length < 2 || !clinic) {
       (name.length < 2 ? f.elements.namedItem("name") : (!clinic ? f.clinic : f.phone)).focus(); return;
     }
-    var lines = ['طلب تجربة ميعاد', 'الاسم: ' + name, 'الموبايل: ' + phone, 'العيادة: ' + clinic,
+    var lines = ['معاينة التسجيل · ميعاد', 'الاسم: ' + name, 'الموبايل: ' + phone, 'العيادة: ' + clinic,
                  'العدد: ' + f.size.value, 'النشاط: ' + f.kind.value];
     if (f.notes.value.trim()) lines.push('ملاحظات: ' + f.notes.value.trim());
       var view = f.querySelector(".demo-preview");

@@ -71,8 +71,8 @@ def footer(path, d):
 </div>
 <div class="fend"><span>© ٢٠٢٦ ميعاد</span><span>صفحة تجريبية — المنتج والأرقام للعرض فقط</span></div>
 </div></footer>
-<div class="mbar" id="mbar"><a class="btn call" href="{WA}" rel="noopener">اتكلم معانا</a><a class="btn btn-primary" href="{r}trial/">شوف نموذج التسجيل</a></div>
-<script src="{r}assets/js/main.js" defer></script>
+<div class="mbar" id="mbar"><a class="btn call" href="{r}pricing/">قارن الباقات</a><a class="btn btn-primary" href="{r}trial/">شوف نموذج التسجيل</a></div>
+<script src="{r}assets/js/main.js?v=demo-2" defer></script>
 </body></html>
 """
 
