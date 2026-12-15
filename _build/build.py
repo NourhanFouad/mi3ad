@@ -170,8 +170,8 @@ def build_home():
 <h1>تخيل جدول مواعيد من غير مكالمات تذكير.</h1>
 <p class="lead">ميعاد تصميم تجريبي لاشتراك حجز وتذكير للعيادات والصالونات. الشاشة بتوضح شكل الجدول لو المريض حجز من رابط وأكد من واتساب. مفيش حجز أو تذكير شغّال.</p>
 <div class="acts"><a class="btn btn-primary" href="trial/">شوف نموذج التسجيل</a><a class="btn btn-ghost" href="pricing/">شوف الأسعار</a></div>
-<p class="proof"><b>٤٢٠</b> عيادة افتراضية · <b>١.٢ مليون</b> رسالة تذكير · <b>٣٨٪</b> غياب أقل</p>
-<ul class="risk"><li>بدون كارت بنكي في التجربة</li><li>إعداد في يوم واحد مع فريقنا</li><li>إلغاء في أي وقت</li></ul>
+<p class="proof"><b>مثال للوحة التقارير: عدد العيادات، الرسائل، والحضور</p>
+<ul class="risk"><li>معاينة من غير كارت أو تسجيل</li><li>جدول ببيانات افتراضية</li><li>أسعار توضيحية</li></ul>
 </div>{APP}</div></div></section>"""
     body += stats_band()
     body += f"""<section class="band"><div class="wrap"><div class="head reveal"><div class="eyebrow">المميزات</div><h2>ست مميزات مقترحة لتنظيم المواعيد</h2>
@@ -275,9 +275,9 @@ def build_faq():
 def build_trial():
     d = 1
     body = f"""<section class="p-hero"><div class="wrap"><div class="grid"><div>
-<p class="eyebrow">تجربة ١٤ يوم</p><h1 style="margin-top:12px">شوف شكل التسجيل من غير إنشاء حساب.</h1>
+<p class="eyebrow">معاينة التسجيل</p><h1 style="margin-top:12px">شوف شكل التسجيل من غير إنشاء حساب.</h1>
 <p class="lead">خانة البيانات للعرض فقط، فاستخدم مثال. الصفحة بتعاين رسالة طلب تسجيل، ومفيش حساب أو رسالة أو اشتراك حقيقي.</p>
-<ul class="risk"><li>بدون كارت بنكي</li><li>إعداد في يوم واحد</li><li>إلغاء في أي وقت</li></ul>
+<ul class="risk"><li>بيانات تجريبية</li><li>مفيش إنشاء حساب</li><li>مفيش دفع أو رسائل</li></ul>
 </div>
 <form class="form" id="trialform" novalidate>
 <label class="fld"><span>الاسم</span><input name="name" required autocomplete="name" placeholder="اسمك"></label>
@@ -331,7 +331,7 @@ def label_demo():
         r='../'*len(relative.parts[:-1]) or './'
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
-        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأسعار والأرقام أمثلة · مفيش حجز أو إرسال حقيقي'
+        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأرقام والأسعار أمثلة · مفيش حسابات أو تذكير أو اشتراكات حقيقية'
         s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
@@ -349,7 +349,6 @@ def label_demo():
             return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدموا بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
         s=re.sub(r'<form\b[^>]*>.*?</form>',preview_form,s,flags=re.S)
         s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Portfolio demo. ' if en else 'نموذج بورتفوليو. '),s)
-        s=s.replace('</header>', '</header><div class="demo-note demo-saas">كل الخصائص والأسعار والأرقام أمثلة تصميم. مفيش حسابات، رسائل تذكير أو اشتراكات بتشتغل.</div>',1)
         s=s.replace('تجربة ١٤ يوم بكل المميزات.','مثال على عرض تجربة ١٤ يوم.')
         page.write_text(s)
 
