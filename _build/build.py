@@ -67,9 +67,9 @@ def footer(path, d):
 <p>واجهة تجريبية لمنتج حجز وتذكير موجه للعيادات والصالونات.</p>
 <p>القاهرة، مصر · دعم من ١٠ص لـ٧م</p></div>
 <div><h4>المنتج</h4>{links}</div>
-<div><h4>عن الموقع</h4><p>تصميم تجريبي لحجز المواعيد. لا يقدّم خدمة فعلية.</p></div>
+
 </div>
-<div class="fend"><span>© ٢٠٢٦ ميعاد</span><span>صفحة تجريبية — المنتج والأرقام للعرض فقط</span></div>
+<div class="fend"><span>© ٢٠٢٦ ميعاد</span></div>
 </div></footer>
 <div class="mbar" id="mbar"><a class="btn call" href="{r}pricing/">قارن الباقات</a><a class="btn btn-primary" href="{r}trial/">شوف نموذج التسجيل</a></div>
 <script src="{r}assets/js/main.js?v=demo-2" defer></script>
@@ -156,29 +156,28 @@ FAQS = [
 def build_home():
     d = 0
     body = f"""<section class="p-hero"><div class="wrap"><div class="grid"><div>
-<p class="eyebrow">حجز وتذكير · عيادات وصالونات في مصر</p>
 <h1>تخيل جدول مواعيد من غير مكالمات تذكير.</h1>
 <p class="lead">ميعاد تصميم تجريبي لاشتراك حجز وتذكير للعيادات والصالونات. الشاشة بتوضح شكل الجدول لو المريض حجز من رابط وأكد من واتساب. مفيش حجز أو تذكير شغّال.</p>
 <div class="acts"><a class="btn btn-primary" href="trial/">شوف نموذج التسجيل</a><a class="btn btn-ghost" href="pricing/">شوف الأسعار</a></div>
 <p class="proof">الشاشة المعروضة فيها بيانات افتراضية.</p>
 <ul class="risk"><li>معاينة من غير كارت أو تسجيل</li><li>جدول ببيانات افتراضية</li><li>أسعار توضيحية</li></ul>
 </div>{APP}</div></div></section>"""
-    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><div class="eyebrow">المميزات</div><h2>ست مميزات مقترحة لتنظيم المواعيد</h2>
+    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><h2>ست مميزات مقترحة لتنظيم المواعيد</h2>
 <p>كل ميزة بتشرح استخدام مقترح، مش وظيفة شغّالة.</p></div>
 <div class="fgrid">{"".join(f'<article class="fcard reveal"><div class="ic">{i}</div><h3>{t}</h3><p>{b}</p><div class="kv">{kv}</div></article>' for i, t, b, kv in FEATURES)}</div>
 {seccTA("شوف كل ميزة مقترحة في التصميم، وطريقة عرضها في الجدول.", "features/", "المميزات بالتفصيل")}
 </div></section>"""
     body += f"""<section class="band tint"><div class="wrap"><div class="split">
-<div class="prose reveal"><div class="eyebrow">إزاي بيبدأ</div><h2>من نموذج التسجيل لجدول المواعيد</h2>
+<div class="prose reveal"><h2>من نموذج التسجيل لجدول المواعيد</h2>
 <ol class="steps"><li>قارن الباقات وحجم الفريق في كل مثال.</li><li>شوف خانات بيانات النشاط في نموذج التسجيل.</li><li>راجع جدول افتراضي فيه أمثلة لتأكيد المواعيد وحالات الرسائل.</li></ol></div>
 <div class="reveal">{APP}</div>
 </div>{seccTA("جرّب واجهة التسجيل من غير إنشاء حساب.", "trial/", "شوف نموذج التسجيل")}</div></section>"""
-    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><div class="eyebrow">الأسعار</div><h2>ثلاث باقات حسب حجم الفريق</h2>
+    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><h2>ثلاث باقات حسب حجم الفريق</h2>
 <p>الأسعار الشهرية أمثلة بالجنيه المصري. الباقات غير متاحة للشراء.</p></div>
 <div class="tiers">{"".join(tier_card(t, 0) for t in TIERS)}</div>
 {seccTA("قارن عدد الأطباء والفروع وأدوات الجدول في كل باقة مقترحة.", "pricing/", "شوف كل الأسعار")}
 </div></section>"""
-    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><div class="eyebrow">أسئلة</div><h2>اللي بيتسأل عن النموذج</h2></div>
+    body += f"""<section class="band"><div class="wrap"><div class="head reveal"><h2>اللي بيتسأل عن النموذج</h2></div>
 <div class="faqs reveal">{"".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQS[:5]))}</div>
 {seccTA("اقرأ عن حدود المعاينة والبيانات والباقات.", "faq/", "كل الأسئلة")}
 </div></section>"""
@@ -199,7 +198,7 @@ def build_pricing():
     d = 1
     rows = "".join(f'<div class="r"><span>{a}</span><span>{b}</span><span>{c}</span><span>{e}</span></div>' for a, b, c, e in COMPARE)
     body = f"""<section class="p-hero"><div class="wrap"><div class="head" style="margin-bottom:0">
-<p class="eyebrow">الأسعار</p><h1 style="margin-top:12px">باقات تجريبية من ٤٩٩ جنيه.</h1>
+<h1 style="margin-top:12px">باقات تجريبية من ٤٩٩ جنيه.</h1>
 <p class="lead">الأسعار الشهرية هنا أمثلة بالجنيه المصري. المقارنة بتعرض تصور للباقات، من طبيب واحد لمجموعة فروع.</p>
 <div class="acts"><a class="btn btn-primary" href="../trial/">شوف نموذج التسجيل</a><a class="btn btn-ghost" href="../features/">المميزات</a></div>
 <p class="proof">المعاينة لا تفتح اشتراكًا ولا تتطلب دفعًا.</p>
@@ -215,7 +214,7 @@ def build_pricing():
 def build_features():
     d = 1
     body = f"""<section class="p-hero"><div class="wrap"><div class="head" style="margin-bottom:0">
-<p class="eyebrow">المميزات</p><h1 style="margin-top:12px">تصوّر لست مميزات في نظام المواعيد.</h1>
+<h1 style="margin-top:12px">تصوّر لست مميزات في نظام المواعيد.</h1>
 <p class="lead">ميعاد مش جدول بس. كل جزء منه موجود عشان يقلل الغياب أو يقلل وقت الاستقبال. دي المميزات الستة وإزاي بتشتغل في العيادة.</p>
 <div class="acts"><a class="btn btn-primary" href="../trial/">شوف نموذج التسجيل</a><a class="btn btn-ghost" href="../pricing/">الأسعار</a></div>
 <p class="proof">الخصائص مكتوبة كتصميم مقترح، ومفيش إرسال أو دفع حقيقي.</p>
@@ -223,7 +222,7 @@ def build_features():
     cards = "".join(f'<article class="fcard reveal"><div class="ic">{i}</div><h3>{t}</h3><p>{b}</p><div class="kv">{kv}</div></article>' for i, t, b, kv in FEATURES)
     body += f'<section class="band"><div class="wrap"><div class="fgrid">{cards}</div>{seccTA("اتفرج على نموذج التسجيل المصاحب للتصميم.", "../trial/", "شوف نموذج التسجيل")}</div></section>'
     body += f"""<section class="band tint"><div class="wrap"><div class="split">
-<div class="prose reveal"><div class="eyebrow">مثال</div><h2>ميعاد اتلغى الساعة ١١ — إيه اللي يحصل</h2>
+<div class="prose reveal"><h2>ميعاد اتلغى الساعة ١١ — إيه اللي يحصل</h2>
 <ol class="steps"><li>النظام بيسأل المريض لو عايز يعيد الحجز، وبيبعتله أقرب ٣ مواعيد.</li><li>لو رفض، الميعاد بيتحط في قائمة الانتظار بالترتيب.</li><li>أول ٣ في القائمة بيوصلهم عرض واتساب، وأول واحد يرد بياخد الميعاد.</li><li>الاستقبال بيشوف الميعاد اتغير، من غير مكالمة واحدة.</li></ol>
 <p style="margin-top:16px">مثال بالأرقام الافتراضية: مثال لملء موعد شاغر في نفس اليوم.</p></div>
 <div class="reveal">{APP}</div>
@@ -235,7 +234,7 @@ def build_features():
 def build_faq():
     d = 1
     body = f"""<section class="p-hero"><div class="wrap"><div class="head" style="margin-bottom:0">
-<p class="eyebrow">أسئلة</p><h1 style="margin-top:12px">الأسئلة اللي بتتسأل عن النموذج.</h1>
+<h1 style="margin-top:12px">الأسئلة اللي بتتسأل عن النموذج.</h1>
 <p class="lead">إيه المتاح في المعاينة، وإيه اللي مجرد فكرة للمنتج.</p>
 <div class="acts"><a class="btn btn-primary" href="../trial/">شوف نموذج التسجيل</a><a class="btn btn-ghost" href="../features/">المميزات المقترحة</a></div>
 </div></div></section>"""
@@ -247,7 +246,7 @@ def build_faq():
 def build_trial():
     d = 1
     body = f"""<section class="p-hero"><div class="wrap"><div class="grid"><div>
-<p class="eyebrow">معاينة التسجيل</p><h1 style="margin-top:12px">شوف شكل التسجيل من غير إنشاء حساب.</h1>
+<h1 style="margin-top:12px">شوف شكل التسجيل من غير إنشاء حساب.</h1>
 <p class="lead">خانة البيانات للعرض فقط، فاستخدم مثال. الصفحة بتعاين رسالة طلب تسجيل، ومفيش حساب أو رسالة أو اشتراك حقيقي.</p>
 <ul class="risk"><li>بيانات تجريبية</li><li>مفيش إنشاء حساب</li><li>مفيش دفع أو رسائل</li></ul>
 </div>
@@ -304,7 +303,6 @@ def label_demo():
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
         notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأرقام والأسعار أمثلة · مفيش حسابات أو تذكير أو اشتراكات حقيقية'
-        s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
         s=s.replace('0100 000 0000','معاينة الطلب').replace('+20 100 000 0000','Preview only')
